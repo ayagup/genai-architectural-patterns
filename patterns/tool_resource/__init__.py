@@ -1,0 +1,1 @@
+"""Tool Resource Patterns"""

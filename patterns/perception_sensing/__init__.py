@@ -1,0 +1,1 @@
+"""Perception Sensing Patterns"""

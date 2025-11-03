@@ -1,0 +1,79 @@
+"""
+Pattern 155: Human Agent Collaboration Pattern
+Purpose: Implement human agent collaboration
+"""
+
+from typing import Dict, Any, List, Optional
+from dataclasses import dataclass, field
+from datetime import datetime
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+
+
+@dataclass
+class HumanAgentCollaborationData:
+    """Data for Human Agent Collaboration pattern."""
+    id: str
+    description: str
+    timestamp: datetime = field(default_factory=datetime.now)
+
+
+class HumanAgentCollaborationPattern:
+    """
+    Human Agent Collaboration - Implement human agent collaboration
+    
+    Implements human_agent_collaboration using LangChain/LangGraph.
+    """
+    
+    def __init__(self, model: str = "gpt-4"):
+        self.llm = ChatOpenAI(model=model, temperature=0.7)
+        self.data: List[HumanAgentCollaborationData] = []
+        self.processed_count = 0
+    
+    def process(self, input_data: Any) -> Dict[str, Any]:
+        """Process data using human_agent_collaboration."""
+        prompt = ChatPromptTemplate.from_messages([
+            ("system", "You are implementing Human Agent Collaboration pattern"),
+            ("human", "{input}")
+        ])
+        
+        chain = prompt | self.llm
+        response = chain.invoke({"input": str(input_data)})
+        
+        self.processed_count += 1
+        return {
+            "pattern": "Human Agent Collaboration",
+            "result": str(response.content),
+            "processed": self.processed_count
+        }
+    
+    def add_data(self, data: HumanAgentCollaborationData):
+        """Add data entry."""
+        self.data.append(data)
+    
+    def get_statistics(self) -> Dict[str, Any]:
+        """Get pattern statistics."""
+        return {
+            "data_entries": len(self.data),
+            "processed_count": self.processed_count,
+            "pattern_type": "Human Agent Collaboration"
+        }
+
+
+if __name__ == "__main__":
+    print("=== Human Agent Collaboration Pattern Demo ===\n")
+    
+    pattern = HumanAgentCollaborationPattern()
+    
+    # Add sample data
+    pattern.add_data(HumanAgentCollaborationData("data-1", "Sample data"))
+    
+    # Process
+    result = pattern.process("Test input for human_agent_collaboration")
+    print(f"Result: {result['result'][:100]}...")
+    
+    # Statistics
+    print("\n=== Statistics ===")
+    stats = pattern.get_statistics()
+    for k, v in stats.items():
+        print(f"{k}: {v}")
